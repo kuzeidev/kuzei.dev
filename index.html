@@ -1,108 +1,877 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kuzei</title>
+    <meta
+      name="description"
+      content="People, sales and projects in one self-hosted workspace. Discover Kuzei’s HR, CRM, project boards, GitHub reporting and customer-owned integrations."
+    />
+    <title>Kuzei — Your team. Your workspace. Your infrastructure.</title>
+    <link rel="icon" href="kuzei-logo.svg" type="image/svg+xml" />
     <style>
+      :root {
+        color-scheme: light;
+        scroll-behavior: smooth;
+      }
+      * {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
-        padding: 0;
-        font-family: sans-serif;
-        background: #fff;
-        color: #111;
-        line-height: 1.6;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #fcfcfa;
+        color: #17251e;
+        line-height: 1.7;
       }
-
-      header {
-        text-align: center;
-        padding: 40px 20px 20px;
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
       }
-
-      header img {
-        width: 250px;
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid #111;
+        outline-offset: 5px;
+      }
+      .skip {
         position: absolute;
+        top: -100px;
         left: 20px;
+        background: #fff;
+        padding: 10px;
       }
-
-      header h1 {
-        font-size: 2rem;
-        margin: 12px 0 0;
+      .skip:focus {
+        top: 10px;
       }
-
+      header,
+      main,
+      footer {
+        width: min(100% - 40px, 1080px);
+        margin-inline: auto;
+      }
+      header {
+        padding-block: 36px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 1.6rem;
+        font-weight: 700;
+        text-decoration: none;
+        letter-spacing: -0.06em;
+      }
+      .brand {
+        display: inline-flex;
+        flex-shrink: 0;
+      }
+      .brand img {
+        width: 150px;
+        height: 40px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        font-size: 0.9rem;
+      }
       section {
-        max-width: 600px;
-        margin: 40px auto;
-        padding: 0 20px;
+        margin-block: 56px;
+        scroll-margin-top: 24px;
       }
-
-      section h2 {
+      .hero {
+        margin-block: 64px 72px;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        letter-spacing: -0.06em;
+        line-height: 1.1;
+        margin: 0 0 24px;
+      }
+      h2 {
         font-size: 1.4rem;
+        line-height: 1.3;
+        margin: 0 0 16px;
+        letter-spacing: -0.025em;
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 28px 0 8px;
+      }
+      p {
+        margin: 0 0 16px;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li {
+        margin-block: 6px;
+      }
+      .intro {
+        font-size: 1.2rem;
+        max-width: 540px;
+      }
+      .muted,
+      .date {
+        color: #595959;
+        font-size: 0.9rem;
+      }
+      .legal {
+        border-top: 1px solid #ddd;
+        padding-top: 40px;
+      }
+      footer {
+        border-top: 1px solid #ddd;
+        padding-block: 28px 40px;
+        font-size: 0.9rem;
+      }
+      footer nav {
+        margin-block: 16px;
+      }
+      .eyebrow {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        color: #526759;
+        margin-bottom: 22px;
+      }
+      .hero h1 {
+        font-size: clamp(3rem, 7vw, 5.5rem);
+        max-width: 850px;
+      }
+      .intro {
+        max-width: 650px;
+        color: #4f5c54;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px;
+        margin-block: 28px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 24px;
+        padding: 12px 20px;
+        background: #203c2e;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+      }
+      .button:hover {
+        background: #30533e;
+      }
+      .hero-note {
+        margin-bottom: 40px;
+      }
+      .workspace {
+        border: 1px solid #d7ddd5;
+        border-radius: 10px;
+        background: #f0f3ed;
+        overflow: hidden;
+        box-shadow: 0 18px 40px #203c2e09;
+      }
+      .workspace-bar {
+        padding: 18px 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: space-between;
+        background: #fff;
+        border-bottom: 1px solid #d7ddd5;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        padding: 22px;
+      }
+      .column h3 {
+        margin: 0 0 18px;
+        font-size: 0.85rem;
+        display: flex;
+        justify-content: space-between;
+      }
+      .column h3 span {
+        color: #6b766e;
+      }
+      .task {
+        background: #fff;
+        border: 1px solid #dfe4dc;
+        padding: 18px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        font-size: 0.85rem;
+      }
+      .task small {
+        display: block;
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        color: #667269;
+        margin-bottom: 8px;
+      }
+      .task strong {
+        display: block;
+        line-height: 1.4;
         margin-bottom: 10px;
       }
-
-      footer {
-        text-align: center;
-        padding: 40px 20px;
+      .task p {
+        font-size: 0.8rem;
+        color: #657067;
       }
-
-      a {
-        color: #000;
-        text-decoration: underline;
+      .tag {
+        display: inline-block;
+        font-size: 0.65rem;
+        background: #edf3e9;
+        color: #41553c;
+        border-radius: 3px;
+        padding: 2px 7px;
       }
-
+      .tag.high {
+        background: #fff0e2;
+        color: #80512c;
+      }
+      .section-title {
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        letter-spacing: -0.04em;
+      }
+      .section-intro {
+        max-width: 700px;
+        color: #526057;
+        font-size: 1.1rem;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 48px;
+        margin-top: 32px;
+      }
+      .features article {
+        padding-block: 28px;
+        border-top: 1px solid #d7ddd5;
+      }
+      .feature-number {
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        color: #607360;
+      }
+      .features h3 {
+        margin-top: 14px;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+      }
+      .features p {
+        color: #526057;
+      }
+      .features .detail {
+        font-size: 0.8rem;
+        color: #68756c;
+        margin-bottom: 0;
+      }
+      .ownership {
+        background: #edf2e9;
+        padding: 36px;
+        border-radius: 8px;
+      }
+      .ownership-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+      .ownership-grid p,
+      .steps p {
+        font-size: 0.9rem;
+        color: #526057;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        padding-left: 22px;
+      }
+      .steps h3 {
+        margin-top: 12px;
+      }
+      .licensing {
+        padding-block: 40px;
+        border-block: 1px solid #d7ddd5;
+      }
+      .licensing .muted {
+        max-width: 700px;
+      }
+      .licensing .button {
+        margin-top: 14px;
+      }
+      .legal,
+      #terms,
+      #privacy,
+      #cookies,
+      #contact {
+        max-width: 760px;
+        margin-inline: auto;
+      }
+      @media (max-width: 700px) {
+        .board,
+        .features,
+        .ownership-grid,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .board {
+          gap: 8px;
+        }
+        .ownership {
+          padding: 24px;
+        }
+        .steps {
+          gap: 8px;
+        }
+      }
       @media (max-width: 600px) {
-        section h1 {
-          font-size: 1.6rem;
+        header {
+          align-items: flex-start;
+          flex-direction: column;
         }
-        section h2 {
-          font-size: 1.2rem;
+        section {
+          margin-block: 40px;
         }
-
-        header img {
-          width: 250px;
-          position: relative;
+        .hero {
+          margin-top: 40px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        header nav,
+        .skip,
+        footer nav {
+          display: none;
+        }
+        header,
+        main,
+        footer {
+          width: 100%;
+        }
+        section {
+          break-inside: auto;
+        }
+        a {
+          text-decoration: none;
         }
       }
     </style>
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
-      <img src="kuzei-logo.svg" alt="Kuzei Logo" />
+      <a class="brand" href="#home" aria-label="Kuzei home"
+        ><img src="kuzei-logo.svg" alt="Kuzei" width="300" height="80"
+      /></a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Product</a><a href="#ownership">Self-hosting</a
+        ><a href="#licensing">Licensing</a><a href="#contact">Contact</a>
+      </nav>
     </header>
-
-    <section>
-      <h1>kuzei.dev</h1>
-    </section>
-
-    <section>
-      <h2>What We Do</h2>
-      <p>We build software solutions — simple, elegant and purposeful.</p>
-    </section>
-
-    <section>
-      <h2>Who We Are</h2>
-      <p>
-        We are minimalist and reliable engineers who focus on solving real
-        problems. We follow trends and build solutions that meet real human
-        needs.
-      </p>
-    </section>
-
-    <section>
-      <h2>Services</h2>
-      <ul>
-        <li>Web solutions</li>
-        <li>Mobile solutions</li>
-        <li>Ideation and system design</li>
-        <li>Data solutions</li>
-      </ul>
-    </section>
-
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="title">
+        <p class="eyebrow">THE SELF-HOSTED TEAM WORKSPACE</p>
+        <h1 id="title">People. Pipeline.<br />Projects. Together.</h1>
+        <p class="intro">
+          Run the work behind your business in one place. Kuzei brings HR, CRM,
+          project boards and GitHub reporting to a workspace on your own
+          infrastructure.
+        </p>
+        <div class="actions">
+          <a class="button" href="#features"
+            >Explore Kuzei <span aria-hidden="true">↓</span></a
+          ><a href="#ownership">See how self-hosting works ↗</a>
+        </div>
+        <p class="muted hero-note">
+          One organisation. Your own deployment. Your own integrations.
+        </p>
+        <div class="workspace" aria-label="Illustrative Kuzei project board">
+          <div class="workspace-bar">
+            <strong>kuzei. / Projects</strong
+            ><span class="muted">Illustrative workspace</span>
+          </div>
+          <div class="board">
+            <div class="column">
+              <h3>To do <span>2</span></h3>
+              <div class="task">
+                <small>PLANNING</small><strong>Scope the next release</strong>
+                <p>Agree priorities with the team.</p>
+                <span class="tag">Medium priority</span>
+              </div>
+              <div class="task">
+                <small>OPERATIONS</small
+                ><strong>Prepare onboarding checklist</strong
+                ><span class="tag">People</span>
+              </div>
+            </div>
+            <div class="column">
+              <h3>In progress <span>1</span></h3>
+              <div class="task">
+                <small>PRODUCT</small><strong>Build the customer portal</strong>
+                <p>Keep subtasks and attachments with the work.</p>
+                <span class="tag high">High priority</span>
+              </div>
+            </div>
+            <div class="column">
+              <h3>Done <span>1</span></h3>
+              <div class="task">
+                <small>SALES</small><strong>Review customer feedback</strong>
+                <p>Ready for the next planning session.</p>
+                <span class="tag">Completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="features" aria-labelledby="features-title">
+        <p class="eyebrow">ONE WORKSPACE, FOUR PERSPECTIVES</p>
+        <h2 id="features-title" class="section-title">
+          Keep the whole team in view.
+        </h2>
+        <p class="section-intro">
+          From a time-off request to a deal’s next step, give everyday work a
+          place to move forward.
+        </p>
+        <div class="features">
+          <article>
+            <span class="feature-number">01 / PEOPLE</span>
+            <h3>Less admin. More clarity.</h3>
+            <p>
+              Organise employees and departments, manage time-off requests and
+              approvals, and keep leave balances and HR reports within reach.
+            </p>
+            <p class="detail">
+              Employee directory · Time off · Approvals · Reports
+            </p>
+          </article>
+          <article>
+            <span class="feature-number">02 / CRM</span>
+            <h3>Keep every conversation in context.</h3>
+            <p>
+              Manage contacts and deals, record notes, calls, emails and
+              meetings, and track expected close dates. A contact’s timeline
+              brings the relationship history together.
+            </p>
+            <p class="detail">
+              Contacts · Deals · Activity timelines · Close dates
+            </p>
+          </article>
+          <article>
+            <span class="feature-number">03 / PROJECTS</span>
+            <h3>Turn plans into progress.</h3>
+            <p>
+              Move tasks across project boards with custom columns. Assign
+              teammates, set priorities and dates, and keep subtasks,
+              dependencies and attachments alongside the work.
+            </p>
+            <p class="detail">
+              Kanban boards · Assignments · Dependencies · Files
+            </p>
+          </article>
+          <article>
+            <span class="feature-number">04 / GITHUB</span>
+            <h3>Follow engineering trends over time.</h3>
+            <p>
+              Connect repositories to GitHub Analyzer and explore weekly
+              reporting with historical metrics. Sync on demand or use scheduled
+              updates to keep a regular view of repository activity.
+            </p>
+            <p class="detail">
+              Repository reporting · Weekly history · Scheduled sync
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        class="ownership"
+        id="ownership"
+        aria-labelledby="ownership-title"
+      >
+        <p class="eyebrow">YOUR WORKSPACE, ON YOUR TERMS</p>
+        <h2 id="ownership-title" class="section-title">
+          Run it where your business runs.
+        </h2>
+        <p class="section-intro">
+          Kuzei is a self-hosted application for one organisation per
+          deployment. Your team uses it in the browser; your organisation
+          controls the infrastructure.
+        </p>
+        <div class="ownership-grid">
+          <div>
+            <h3>Your environment</h3>
+            <p>
+              Deploy the packaged application with Docker on your own host.
+              Manage access, backups and upgrades around your organisation’s
+              needs.
+            </p>
+          </div>
+          <div>
+            <h3>Your connections</h3>
+            <p>
+              Use your own SMTP service for email and your own Slack app for
+              notifications and scheduled plugins. Connected providers process
+              the information you send to them.
+            </p>
+          </div>
+          <div>
+            <h3>Your team’s access</h3>
+            <p>
+              Invite teammates and use module permissions to control who can
+              access and manage each area of the workspace.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="setup" aria-labelledby="setup-title">
+        <p class="eyebrow">FROM INSTALLATION TO EVERYDAY WORK</p>
+        <h2 id="setup-title" class="section-title">
+          Set up once. Make it yours.
+        </h2>
+        <ol class="steps">
+          <li>
+            <h3>Deploy your workspace</h3>
+            <p>
+              Install the customer package on your infrastructure and configure
+              your domain and HTTPS.
+            </p>
+          </li>
+          <li>
+            <h3>Bring your organisation together</h3>
+            <p>
+              Create your organisation, invite your team and assign access to
+              the modules they need.
+            </p>
+          </li>
+          <li>
+            <h3>Connect your tools</h3>
+            <p>
+              Configure email, add optional Slack integration and connect
+              repositories for GitHub reporting.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section
+        class="licensing"
+        id="licensing"
+        aria-labelledby="licensing-title"
+      >
+        <p class="eyebrow">LICENSING</p>
+        <h2 id="licensing-title" class="section-title">
+          Discuss Kuzei for your team.
+        </h2>
+        <p class="section-intro">
+          Contact us to discuss your team’s needs. Licensing and sales are
+          arranged directly between Kuzei and each customer.
+        </p>
+        <p class="muted">
+          Pricing, licence rights, updates, support and any renewal terms are
+          set out in your customer contract. Self-hosting infrastructure and
+          connected services are managed separately by your organisation.
+        </p>
+        <a class="button" href="mailto:info@kuzei.dev"
+          >Email us <span aria-hidden="true">↗</span></a
+        >
+      </section>
+      <section class="legal" id="legal" aria-labelledby="legal-title">
+        <h2 id="legal-title">Legal &amp; privacy</h2>
+        <p>
+          Information about using this website and how personal information is
+          handled.
+        </p>
+        <nav aria-label="Legal documents">
+          <a href="#terms">Terms of use</a><a href="#privacy">Privacy notice</a
+          ><a href="#cookies">Cookie notice</a><a href="#contact">Contact</a>
+        </nav>
+      </section>
+      <section id="terms" class="legal" aria-labelledby="terms-title">
+        <h2 id="terms-title">Terms of use</h2>
+        <p class="date">Effective date: 21 October 2026</p>
+        <h3>1. About these terms</h3>
+        <p>
+          These terms apply to your use of kuzei.dev, operated by Mehmet Furkan
+          Aydın (“Kuzei”, “we”, “us”). By using this website, you agree to these
+          terms. If you do not agree, please stop using the website.
+        </p>
+        <h3>2. Website information and services</h3>
+        <p>
+          This website introduces the self-hosted Kuzei team workspace. It does
+          not provide online checkout or process purchases. Licensing and sales
+          are arranged through direct communication between Kuzei and the
+          customer. Website content is general information and does not itself
+          create a service agreement. Software licences, updates, support,
+          payments, cancellations and refunds are governed by the separate
+          agreement or order you accept for that service. If there is a
+          conflict, that agreement governs the service.
+        </p>
+        <h3>3. Acceptable use</h3>
+        <p>
+          You must use this website lawfully. You must not attempt unauthorised
+          access, introduce malicious code, interfere with availability or
+          security, or use the website to infringe another person’s rights.
+        </p>
+        <h3>4. Intellectual property</h3>
+        <p>
+          Unless otherwise stated, website content and branding belong to Kuzei
+          or its licensors. You may view the website and keep copies for
+          personal reference. Other reuse requires permission unless permitted
+          by law or an applicable licence. Separately published software is
+          subject to its own licence.
+        </p>
+        <h3>5. Third-party links</h3>
+        <p>
+          Links to external websites are provided for convenience. We do not
+          control their content, security or privacy practices. Their own terms
+          and notices apply when you visit them.
+        </p>
+        <h3>6. Availability and responsibility</h3>
+        <p>
+          We aim to keep information useful and current, but do not guarantee
+          that this website will always be available, complete, accurate or free
+          from errors. To the extent permitted by applicable law, we exclude
+          implied warranties and liability for losses arising from use of, or
+          inability to use, this informational website. Nothing in these terms
+          limits liability that cannot lawfully be limited or excludes mandatory
+          consumer rights.
+        </p>
+        <h3>7. Changes and disputes</h3>
+        <p>
+          We may update this website and these terms. Updated terms apply from
+          the effective date shown above. Contact us first if you have a
+          concern. Applicable mandatory law and any rights to bring proceedings
+          before a competent court remain unaffected.
+        </p>
+      </section>
+      <section id="privacy" class="legal" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Privacy notice</h2>
+        <p class="date">Effective date: 21 October 2026</p>
+        <h3>1. Who is responsible and what this covers</h3>
+        <p>
+          Mehmet Furkan Aydın, Kadıköy, Istanbul, Turkey is responsible for
+          personal information processed in connection with kuzei.dev and direct
+          enquiries to Kuzei. Privacy contact:
+          <a href="mailto:info@kuzei.dev">info@kuzei.dev</a>.
+        </p>
+        <p>
+          This notice covers our public website and business enquiries. It does
+          not replace product-specific notices or a customer’s privacy notice
+          for a customer-operated Kuzei installation. Customers run Kuzei on
+          their own infrastructure. Customer installations do not send us
+          automatic telemetry, usage statistics or error reports. For
+          information held by your employer or another organisation using Kuzei,
+          contact that organisation first. Support, including any access to a
+          customer installation or customer-provided workspace data, is arranged
+          by mutual agreement between Kuzei and the customer. Any processing we
+          undertake on a customer’s behalf is governed by the applicable service
+          and data processing agreements.
+        </p>
+        <h3>2. Information, purposes and legal grounds</h3>
+        <ul>
+          <li>
+            <strong>Enquiries:</strong> if you contact us, we receive the
+            contact details, message and attachments you provide. We use these
+            to respond, discuss your requirements and manage our relationship.
+            Where a legal basis is required, this is taking steps towards a
+            contract at your request or our legitimate interest in responding to
+            business enquiries.
+          </li>
+          <li>
+            <strong>Technical information:</strong> delivering a website
+            involves processing network information such as an IP address.
+            Hosting or security systems may also record request times, requested
+            pages, browser information and error details. We use necessary
+            operational information to deliver and secure the website, relying
+            on our legitimate interest in reliable and secure operation where
+            applicable. GitHub Pages logs visitor IP addresses for security
+            purposes. Hosting logs remain with GitHub Pages; we do not collect
+            or download copies of those logs.
+          </li>
+          <li>
+            <strong>Business records:</strong> if you become a customer or
+            supplier, we may process contact, contract and invoice information
+            to perform our agreement and meet applicable accounting or other
+            legal obligations. Additional service-specific information will be
+            provided where needed.
+          </li>
+        </ul>
+        <p>
+          We do not use analytics or visitor tracking on this website. This HTML
+          page contains no forms, analytics scripts, advertising tags or
+          embedded third-party content. Please avoid sending sensitive personal
+          information or other people’s information unless it is necessary for
+          your enquiry.
+        </p>
+        <h3>3. Recipients and service providers</h3>
+        <p>
+          This website is hosted on GitHub Pages, provided by GitHub. The domain
+          points directly to GitHub Pages, without an additional CDN or security
+          proxy.
+        </p>
+        <p>
+          Our email service provider processes messages sent to info@kuzei.dev
+          so that we can receive and respond to enquiries and privacy requests.
+        </p>
+        <p>
+          Information may be handled by providers supporting website hosting,
+          security, email and business administration, and by professional
+          advisers where needed. We may disclose information where legally
+          required or necessary to establish, exercise or defend legal claims.
+        </p>
+        <p>
+          We do not sell enquiry information, share it for advertising, or use
+          it to send marketing emails beyond responding to your enquiry.
+        </p>
+        <h3>4. International transfers</h3>
+        <p>
+          GitHub processes information in the United States and other countries
+          where it or its service providers operate. Its
+          <a
+            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers"
+            >privacy statement</a
+          >
+          explains its international processing and transfer safeguards. We have
+          not confirmed the processing locations or transfer arrangements of our
+          email service provider. Contact
+          <a href="mailto:info@kuzei.dev">info@kuzei.dev</a> for enquiries about
+          international processing.
+        </p>
+        <h3>5. Retention</h3>
+        <p>
+          We keep enquiry correspondence in our email account and do not
+          maintain separate copies in a CRM, spreadsheet or independent backup.
+          We currently retain enquiry correspondence without a fixed deletion
+          period, unless you request its deletion or applicable law requires
+          earlier deletion. To request deletion, email
+          <a href="mailto:info@kuzei.dev">info@kuzei.dev</a>.
+        </p>
+        <p>
+          GitHub manages the retention of hosting logs under its own
+          <a
+            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#security-and-retention"
+            >retention practices</a
+          >; we do not set that period. Email provider backup and deletion
+          schedules are managed by the provider and have not been independently
+          confirmed. Information needed to meet a legal obligation or establish,
+          exercise or defend legal claims may be retained for that purpose.
+          Records relating to a separate customer contract are handled under the
+          applicable agreement and legal requirements.
+        </p>
+        <h3>6. Your rights</h3>
+        <p>
+          Under Turkey’s Personal Data Protection Law No. 6698, you may ask
+          whether your personal data is processed, request information about its
+          processing and recipients, request correction or deletion where the
+          legal conditions are met, and seek notification of those actions to
+          recipients. You may also object to an adverse result arising solely
+          from automated analysis and seek compensation for damage caused by
+          unlawful processing. Depending on other laws that apply to you, you
+          may also have rights to request access, correction, deletion,
+          restriction or portability of personal information, and to object to
+          certain processing, including processing based on legitimate
+          interests. Where we rely on consent, you may withdraw it at any time
+          without affecting earlier lawful processing.
+        </p>
+        <p>
+          Send requests to the privacy contact above. We may need proportionate
+          information to verify your identity. Rights may be subject to legal
+          exceptions. In Turkey, you may complain to the Personal Data
+          Protection Board through the
+          <a href="https://www.kvkk.gov.tr/"
+            >Personal Data Protection Authority (Kişisel Verileri Koruma
+            Kurumu)</a
+          >, subject to the applicable application procedure. Under Turkish law,
+          apply to the data controller first; if the response is refused or
+          insufficient, or no response is provided within the required period, a
+          complaint may be made within 30 days of learning of the response and,
+          in any event, within 60 days of the original application. Rights to
+          contact another competent authority under applicable law remain
+          unaffected.
+        </p>
+        <h3>7. Security and updates</h3>
+        <p>
+          We take reasonable measures appropriate to the information we handle;
+          no internet transmission or storage system can be guaranteed
+          completely secure. We may update this notice to reflect changes in our
+          practices or legal requirements and will show the effective date
+          above.
+        </p>
+      </section>
+      <section id="cookies" class="legal" aria-labelledby="cookies-title">
+        <h2 id="cookies-title">Cookies &amp; similar technologies</h2>
+        <p class="date">Effective date: 21 October 2026</p>
+        <h3>1. What this page uses</h3>
+        <p>
+          Cookies are small files stored by a website in your browser. Similar
+          technologies include local storage and tracking pixels. This HTML file
+          does not set cookies, use browser storage or load analytics,
+          advertising or tracking scripts. Its navigation works without
+          JavaScript.
+        </p>
+        <p>
+          We do not add cookies or browser storage for this website. GitHub
+          Pages separately logs visitor IP addresses for security, as explained
+          in its
+          <a
+            href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection"
+            >hosting documentation</a
+          >. This server-side logging does not require this HTML page to set a
+          cookie.
+        </p>
+        <h3>2. Choices and future changes</h3>
+        <p>
+          You can manage or delete cookies through your browser settings. If
+          optional storage or tracking technologies are introduced, we will
+          update this notice and provide any choices or prior consent required
+          by applicable law before activating them. This version has no optional
+          tracking controls because it includes no optional tracking technology.
+        </p>
+        <h3>3. External websites</h3>
+        <p>
+          Following a link to GitHub takes you to a separate website that may
+          use its own cookies and similar technologies. Review that website’s
+          privacy and cookie information for details.
+        </p>
+      </section>
+      <section id="contact" class="legal" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p>
+          Website operator: Mehmet Furkan Aydın<br />
+          Business type: Turkish sole proprietorship (şahıs firması)<br />
+          Business address: Kadıköy, Istanbul, Turkey<br />
+          General enquiries: <a href="mailto:info@kuzei.dev">info@kuzei.dev</a
+          ><br />
+          Privacy requests: <a href="mailto:info@kuzei.dev">info@kuzei.dev</a>
+        </p>
+      </section>
+    </main>
     <footer>
-      <p>
-        <a href="https://github.com/kuzeidev" target="_blank">GitHub →</a>
-      </p>
+      <p>Kuzei — your team. Your workspace. Your infrastructure.</p>
+      <nav aria-label="Footer navigation">
+        <a href="#terms">Terms</a><a href="#privacy">Privacy</a
+        ><a href="#cookies">Cookies</a><a href="#contact">Contact</a
+        ><a
+          href="https://github.com/kuzeidev"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub ↗</a
+        >
+      </nav>
+      <a href="#home">Back to top ↑</a>
     </footer>
   </body>
 </html>
