@@ -300,39 +300,138 @@
       .steps h3 {
         margin-top: 12px;
       }
-      .licensing {
-        padding-block: 40px;
-        border-block: 1px solid #d7ddd5;
+      .actions.has-note {
+        row-gap: 12px;
       }
-      .licensing .muted {
+      .cta-note {
+        flex-basis: 100%;
+        order: 1;
+        margin: 0;
+      }
+      .panel {
+        background: #edf2e9;
+        padding: 36px;
+        border-radius: 8px;
+      }
+      .panel > :last-child {
+        margin-bottom: 0;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 32px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #d7ddd5;
+        border-radius: 8px;
+        padding: 28px;
+      }
+      .card h3 {
+        margin: 0 0 12px;
+        font-size: 1.1rem;
+        line-height: 1.4;
+        letter-spacing: -0.02em;
+      }
+      .card p {
+        font-size: 0.9rem;
+        color: #526057;
+      }
+      .card > :last-child {
+        margin-bottom: 0;
+      }
+      .audience {
         max-width: 700px;
+        color: #526057;
       }
-      .licensing .button {
-        margin-top: 14px;
+      .price-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
       }
-      .legal,
-      #terms,
-      #privacy,
-      #cookies,
-      #contact {
+      .price-card.featured {
+        border-color: #203c2e;
+        box-shadow: 0 18px 40px #203c2e09;
+      }
+      .price-card.upcoming {
+        background: #f0f3ed;
+      }
+      .price-card .tag {
+        font-size: 0.75rem;
+        margin-bottom: 16px;
+      }
+      .price-card.upcoming .tag {
+        background: #fff;
+      }
+      .price-card .price {
+        margin-bottom: 8px;
+      }
+      .price strong {
+        display: block;
+        font-size: 2.7rem;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        color: #17251e;
+      }
+      .price-card.upcoming .price strong {
+        color: #526057;
+      }
+      .price-card .renewal {
+        font-weight: 600;
+      }
+      .price-card .button {
+        margin-top: auto;
+      }
+      .scope-note {
+        margin: 20px 0 0;
+        padding: 18px 22px;
+        border: 1px solid #d7ddd5;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #526057;
+      }
+      .scope-note p:last-child {
+        margin-bottom: 0;
+      }
+      .faq {
         max-width: 760px;
-        margin-inline: auto;
+        border-bottom: 1px solid #d7ddd5;
+      }
+      .faq details {
+        border-top: 1px solid #d7ddd5;
+      }
+      .faq summary {
+        padding-block: 16px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .faq p {
+        color: #526057;
+        padding-left: 18px;
       }
       @media (max-width: 700px) {
         .board,
         .features,
         .ownership-grid,
+        .cards,
         .steps {
           grid-template-columns: 1fr;
         }
         .board {
           gap: 8px;
         }
-        .ownership {
+        .ownership,
+        .panel,
+        .card {
           padding: 24px;
         }
         .steps {
           gap: 8px;
+        }
+        .cta-note {
+          order: 0;
+          margin-bottom: 8px;
         }
       }
       @media (max-width: 600px) {
@@ -380,7 +479,7 @@
       /></a>
       <nav aria-label="Main navigation">
         <a href="#features">Product</a><a href="https://demo.kuzei.dev/">Live demo</a
-        ><a href="#ownership">Self-hosting</a><a href="#licensing">Licensing</a
+        ><a href="#ownership">Self-hosting</a><a href="#pricing">Pricing</a
         ><a href="#contact">Contact</a>
       </nav>
     </header>
@@ -389,14 +488,19 @@
         <p class="eyebrow">THE SELF-HOSTED TEAM WORKSPACE</p>
         <h1 id="title">People. Pipeline.<br />Projects. Together.</h1>
         <p class="intro">
-          Run the work behind your business in one place. Kuzei brings HR, CRM,
-          project boards and GitHub reporting to a workspace on your own
-          infrastructure.
+          Run the work behind your business in one place. Kuzei brings HR, CRM
+          and project boards into one workspace, with a companion app for GitHub
+          reporting, all on your own infrastructure.
         </p>
-        <div class="actions">
-          <a class="button" href="#features"
-            >Explore Kuzei <span aria-hidden="true">↓</span></a
-          ><a href="https://demo.kuzei.dev/">Try the live demo ↗</a
+        <div class="actions has-note">
+          <a class="button" href="https://demo.kuzei.dev/"
+            >Try the live demo <span aria-hidden="true">↗</span></a
+          >
+          <p class="muted cta-note">
+            No signup required. Read-only admin access across People, CRM,
+            Projects, and GitHub modules.
+          </p>
+          <a href="#features">Explore Kuzei ↓</a
           ><a href="#ownership">See how self-hosting works ↗</a>
         </div>
         <p class="muted hero-note">
@@ -440,8 +544,40 @@
           </div>
         </div>
       </section>
+      <section class="panel" id="build-vs-buy" aria-labelledby="build-title">
+        <p class="eyebrow">WHY NOT JUST BUILD IT WITH AI?</p>
+        <h2 id="build-title" class="section-title">
+          Could you build this with AI? Sure. Why would you?
+        </h2>
+        <p class="section-intro">
+          Spinning up a CRUD app with AI takes a weekend. Maintaining auth,
+          permissions, CRM workflows, GitHub syncing, migrations, and security
+          patches for the next 3 years doesn’t. Kuzei costs less than the
+          engineering time you’d spend building and maintaining it—ready to
+          deploy today on your own infrastructure.
+        </p>
+      </section>
+      <section id="who" aria-labelledby="who-title">
+        <p class="eyebrow">WHO IS KUZEI FOR?</p>
+        <h2 id="who-title" class="section-title">Who is Kuzei built for?</h2>
+        <p class="section-intro">
+          Built for 10–50 person technical teams, software agencies, and CTOs
+          tired of paying for disconnected SaaS tools (Jira + HubSpot + Notion +
+          HR trackers) and losing control over internal operations data.
+        </p>
+        <ul class="audience">
+          <li>Technical teams comfortable running Docker on their own host.</li>
+          <li>
+            Software agencies that want people, clients and projects in one
+            workspace.
+          </li>
+          <li>
+            CTOs who want operations data on infrastructure they control.
+          </li>
+        </ul>
+      </section>
       <section id="features" aria-labelledby="features-title">
-        <p class="eyebrow">ONE WORKSPACE, FOUR PERSPECTIVES</p>
+        <p class="eyebrow">ONE WORKSPACE, PLUS GITHUB REPORTING</p>
         <h2 id="features-title" class="section-title">
           Keep the whole team in view.
         </h2>
@@ -489,8 +625,8 @@
             <span class="feature-number">04 / GITHUB</span>
             <h3>Follow engineering trends over time.</h3>
             <p>
-              Connect repositories to GitHub Analyzer and explore weekly
-              reporting with historical metrics. Sync on demand or use scheduled
+              Connect repositories to GitHub Analyzer, a separate app, and
+              explore weekly reporting with historical metrics. Sync on demand or use scheduled
               updates to keep a regular view of repository activity.
             </p>
             <p class="detail">
@@ -504,7 +640,7 @@
         id="ownership"
         aria-labelledby="ownership-title"
       >
-        <p class="eyebrow">YOUR WORKSPACE, ON YOUR TERMS</p>
+        <p class="eyebrow">BUILT FOR EUROPEAN TEAMS &amp; FULL DATA SOVEREIGNTY</p>
         <h2 id="ownership-title" class="section-title">
           Run it where your business runs.
         </h2>
@@ -515,26 +651,25 @@
         </p>
         <div class="ownership-grid">
           <div>
-            <h3>Your environment</h3>
+            <h3>Your data stays yours</h3>
             <p>
-              Deploy the packaged application with Docker on your own host.
-              Manage access, backups and upgrades around your organisation’s
-              needs.
+              Your Kuzei data stays on your servers, and we have no access to
+              it. Nothing goes to third parties unless you connect them, such as
+              your own email service or Slack app.
             </p>
           </div>
           <div>
-            <h3>Your connections</h3>
+            <h3>Standard Docker, no lock-in</h3>
             <p>
-              Use your own SMTP service for email and your own Slack app for
-              notifications and scheduled plugins. Connected providers process
-              the information you send to them.
+              Deploy on your own infrastructure or an EU-hosted VPS. Keep full
+              control over backups, networking, upgrades and access rules.
             </p>
           </div>
           <div>
-            <h3>Your team’s access</h3>
+            <h3>Direct support, B2B invoicing</h3>
             <p>
-              Invite teammates and use module permissions to control who can
-              access and manage each area of the workspace.
+              Get engineering support directly from the founder. We aim to reply
+              within 24 hours, and we invoice businesses internationally.
             </p>
           </div>
         </div>
@@ -542,311 +677,170 @@
       <section id="setup" aria-labelledby="setup-title">
         <p class="eyebrow">FROM INSTALLATION TO EVERYDAY WORK</p>
         <h2 id="setup-title" class="section-title">
-          Set up once. Make it yours.
+          Clone it. Let your AI agent set it up.
         </h2>
         <ol class="steps">
           <li>
-            <h3>Deploy your workspace</h3>
+            <h3>Get your private repository</h3>
             <p>
-              Install the customer package on your infrastructure and configure
-              your domain and HTTPS.
+              We open a private repository for your company and deliver every
+              build there, with setup instructions and prompts written for AI
+              agents.
             </p>
           </li>
           <li>
-            <h3>Bring your organisation together</h3>
+            <h3>Hand it to your agent</h3>
             <p>
-              Create your organisation, invite your team and assign access to
-              the modules they need.
+              Clone the repository on your infrastructure and let your agent
+              follow the instructions. You stay in control of the server, domain
+              and HTTPS.
             </p>
           </li>
           <li>
-            <h3>Connect your tools</h3>
+            <h3>Bring your team in</h3>
             <p>
-              Configure email, add optional Slack integration and connect
-              repositories for GitHub reporting.
+              Create your organisation, invite your team and give each person
+              access to the modules they need. Connect email and Slack when you
+              are ready.
             </p>
           </li>
         </ol>
       </section>
-      <section
-        class="licensing"
-        id="licensing"
-        aria-labelledby="licensing-title"
-      >
-        <p class="eyebrow">LICENSING</p>
-        <h2 id="licensing-title" class="section-title">
-          Discuss Kuzei for your team.
+      <section id="pricing" aria-labelledby="pricing-title">
+        <p class="eyebrow">PRICING</p>
+        <h2 id="pricing-title" class="section-title">
+          Transparent, tiered pricing.
         </h2>
-        <p class="section-intro">
-          Contact us to discuss your team’s needs. Licensing and sales are
-          arranged directly between Kuzei and each customer.
-        </p>
+        <div class="cards">
+          <article class="card price-card featured">
+            <span class="tag">Available now</span>
+            <h3>Founding Customer (First 5 Teams)</h3>
+            <p class="price"><strong>€2,000</strong> first year + setup</p>
+            <p class="renewal">€750 / year for years 2–3</p>
+            <p>In return, we ask for regular feedback to help shape the product.</p>
+            <a class="button" href="mailto:me@kuzei.dev"
+              >Book a 15-min setup call <span aria-hidden="true">↗</span></a
+            >
+          </article>
+          <article class="card price-card upcoming">
+            <span class="tag">Next tier</span>
+            <h3>Standard Growth (Teams 6–10)</h3>
+            <p class="price"><strong>€3,500</strong> first year + setup</p>
+            <p class="renewal">€1,000 / year renewal</p>
+          </article>
+        </div>
+        <div class="scope-note">
+          <p>
+            <strong
+              >Every plan includes all modules, the GitHub reporting app,
+              updates and support, with no user limit.</strong
+            >
+          </p>
+          <p>
+            Includes standard Docker setup assistance and core deployment
+            support. Custom feature development is out of scope. After year 3,
+            renewals continue at the prevailing standard annual rate.
+          </p>
+          <p id="licensing">
+            Licence rights, updates, support and renewal terms are set out in
+            your customer contract. You arrange and pay for your own hosting and
+            connected services.
+          </p>
+        </div>
+      </section>
+      <section id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">QUESTIONS</p>
+        <h2 id="faq-title" class="section-title">Before you decide.</h2>
+        <div class="faq">
+          <details>
+            <summary>Can we set it up before we pay?</summary>
+            <p>
+              Yes. We can agree in your contract that you set Kuzei up first and
+              pay once it is running.
+            </p>
+          </details>
+          <details>
+            <summary>What happens if we stop renewing?</summary>
+            <p>
+              Kuzei keeps running. You keep the latest version you received and
+              all your data. You no longer receive updates or support.
+            </p>
+          </details>
+          <details>
+            <summary>Do we get the source code?</summary>
+            <p>
+              No. You get the built application, ready to run with Docker. The
+              version you receive is yours to keep using, even if you stop
+              renewing.
+            </p>
+          </details>
+          <details>
+            <summary>What if Kuzei stops being developed?</summary>
+            <p>
+              Your copy runs on your own servers and stays with you after the
+              initial payment, so your team can keep using it.
+            </p>
+          </details>
+          <details>
+            <summary>Who can see our data?</summary>
+            <p>
+              Only the people you give access to. Kuzei runs on your
+              infrastructure, and we cannot see your data unless you choose to
+              share it for support. You choose where it is hosted, which helps
+              you meet your own GDPR obligations.
+            </p>
+          </details>
+          <details>
+            <summary>What kind of server do we need?</summary>
+            <p>
+              It depends on the size of your company. Kuzei is an internal tool,
+              so we do not expect high traffic or high hosting costs. Tell us
+              your team size and we will help you choose.
+            </p>
+          </details>
+          <details>
+            <summary>Is GitHub reporting part of the same app?</summary>
+            <p>
+              It is a separate app. Early customers asked for it to be isolated
+              from the HR, CRM and project modules, so you run it on its own. It
+              is included in the price.
+            </p>
+          </details>
+          <details>
+            <summary>Can we import data from Jira, HubSpot or spreadsheets?</summary>
+            <p>
+              Not yet. If you need an import to get started, tell us what you
+              use today. We are happy to work on it.
+            </p>
+          </details>
+          <details>
+            <summary>How often do you release updates?</summary>
+            <p>
+              We release regular security updates. New features follow our roadmap.
+              Both are delivered to your private repository.
+            </p>
+          </details>
+          <details>
+            <summary>How do people sign in?</summary>
+            <p>
+              With email and password. Single sign-on and two-factor
+              authentication are not available yet.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="panel" id="get-started" aria-labelledby="start-title">
+        <h2 id="start-title" class="section-title">
+          Ready to consolidate your ops on your own servers?
+        </h2>
+        <div class="actions">
+          <a class="button" href="https://demo.kuzei.dev/"
+            >Try the live demo <span aria-hidden="true">↗</span></a
+          ><a href="mailto:me@kuzei.dev">Book a 15-min walkthrough ↗</a>
+        </div>
         <p class="muted">
-          Pricing, licence rights, updates, support and any renewal terms are
-          set out in your customer contract. Self-hosting infrastructure and
-          connected services are managed separately by your organisation.
-        </p>
-        <a class="button" href="mailto:me@kuzei.dev"
-          >Email us <span aria-hidden="true">↗</span></a
-        >
-      </section>
-      <section class="legal" id="legal" aria-labelledby="legal-title">
-        <h2 id="legal-title">Legal &amp; privacy</h2>
-        <p>
-          Information about using this website and how personal information is
-          handled.
-        </p>
-        <nav aria-label="Legal documents">
-          <a href="#terms">Terms of use</a><a href="#privacy">Privacy notice</a
-          ><a href="#cookies">Cookie notice</a><a href="#contact">Contact</a>
-        </nav>
-      </section>
-      <section id="terms" class="legal" aria-labelledby="terms-title">
-        <h2 id="terms-title">Terms of use</h2>
-        <p class="date">Effective date: 21 October 2026</p>
-        <h3>1. About these terms</h3>
-        <p>
-          These terms apply to your use of kuzei.dev, operated by Mehmet Furkan
-          Aydın (“Kuzei”, “we”, “us”). By using this website, you agree to these
-          terms. If you do not agree, please stop using the website.
-        </p>
-        <h3>2. Website information and services</h3>
-        <p>
-          This website introduces the self-hosted Kuzei team workspace. It does
-          not provide online checkout or process purchases. Licensing and sales
-          are arranged through direct communication between Kuzei and the
-          customer. Website content is general information and does not itself
-          create a service agreement. Software licences, updates, support,
-          payments, cancellations and refunds are governed by the separate
-          agreement or order you accept for that service. If there is a
-          conflict, that agreement governs the service.
-        </p>
-        <h3>3. Acceptable use</h3>
-        <p>
-          You must use this website lawfully. You must not attempt unauthorised
-          access, introduce malicious code, interfere with availability or
-          security, or use the website to infringe another person’s rights.
-        </p>
-        <h3>4. Intellectual property</h3>
-        <p>
-          Unless otherwise stated, website content and branding belong to Kuzei
-          or its licensors. You may view the website and keep copies for
-          personal reference. Other reuse requires permission unless permitted
-          by law or an applicable licence. Separately published software is
-          subject to its own licence.
-        </p>
-        <h3>5. Third-party links</h3>
-        <p>
-          Links to external websites are provided for convenience. We do not
-          control their content, security or privacy practices. Their own terms
-          and notices apply when you visit them.
-        </p>
-        <h3>6. Availability and responsibility</h3>
-        <p>
-          We aim to keep information useful and current, but do not guarantee
-          that this website will always be available, complete, accurate or free
-          from errors. To the extent permitted by applicable law, we exclude
-          implied warranties and liability for losses arising from use of, or
-          inability to use, this informational website. Nothing in these terms
-          limits liability that cannot lawfully be limited or excludes mandatory
-          consumer rights.
-        </p>
-        <h3>7. Changes and disputes</h3>
-        <p>
-          We may update this website and these terms. Updated terms apply from
-          the effective date shown above. Contact us first if you have a
-          concern. Applicable mandatory law and any rights to bring proceedings
-          before a competent court remain unaffected.
-        </p>
-      </section>
-      <section id="privacy" class="legal" aria-labelledby="privacy-title">
-        <h2 id="privacy-title">Privacy notice</h2>
-        <p class="date">Effective date: 21 October 2026</p>
-        <h3>1. Who is responsible and what this covers</h3>
-        <p>
-          Mehmet Furkan Aydın, Kadıköy, Istanbul, Turkey is responsible for
-          personal information processed in connection with kuzei.dev and direct
-          enquiries to Kuzei. Privacy contact:
-          <a href="mailto:me@kuzei.dev">me@kuzei.dev</a>.
-        </p>
-        <p>
-          This notice covers our public website and business enquiries. It does
-          not replace product-specific notices or a customer’s privacy notice
-          for a customer-operated Kuzei installation. Customers run Kuzei on
-          their own infrastructure. Customer installations do not send us
-          automatic telemetry, usage statistics or error reports. For
-          information held by your employer or another organisation using Kuzei,
-          contact that organisation first. Support, including any access to a
-          customer installation or customer-provided workspace data, is arranged
-          by mutual agreement between Kuzei and the customer. Any processing we
-          undertake on a customer’s behalf is governed by the applicable service
-          and data processing agreements.
-        </p>
-        <h3>2. Information, purposes and legal grounds</h3>
-        <ul>
-          <li>
-            <strong>Enquiries:</strong> if you contact us, we receive the
-            contact details, message and attachments you provide. We use these
-            to respond, discuss your requirements and manage our relationship.
-            Where a legal basis is required, this is taking steps towards a
-            contract at your request or our legitimate interest in responding to
-            business enquiries.
-          </li>
-          <li>
-            <strong>Technical information:</strong> delivering a website
-            involves processing network information such as an IP address.
-            Hosting or security systems may also record request times, requested
-            pages, browser information and error details. We use necessary
-            operational information to deliver and secure the website, relying
-            on our legitimate interest in reliable and secure operation where
-            applicable. GitHub Pages logs visitor IP addresses for security
-            purposes. Hosting logs remain with GitHub Pages; we do not collect
-            or download copies of those logs.
-          </li>
-          <li>
-            <strong>Business records:</strong> if you become a customer or
-            supplier, we may process contact, contract and invoice information
-            to perform our agreement and meet applicable accounting or other
-            legal obligations. Additional service-specific information will be
-            provided where needed.
-          </li>
-        </ul>
-        <p>
-          We do not use analytics or visitor tracking on this website. This HTML
-          page contains no forms, analytics scripts, advertising tags or
-          embedded third-party content. Please avoid sending sensitive personal
-          information or other people’s information unless it is necessary for
-          your enquiry.
-        </p>
-        <h3>3. Recipients and service providers</h3>
-        <p>
-          This website is hosted on GitHub Pages, provided by GitHub. The domain
-          points directly to GitHub Pages, without an additional CDN or security
-          proxy.
-        </p>
-        <p>
-          Our email service provider processes messages sent to me@kuzei.dev so
-          that we can receive and respond to enquiries and privacy requests.
-        </p>
-        <p>
-          Information may be handled by providers supporting website hosting,
-          security, email and business administration, and by professional
-          advisers where needed. We may disclose information where legally
-          required or necessary to establish, exercise or defend legal claims.
-        </p>
-        <p>
-          We do not sell enquiry information, share it for advertising, or use
-          it to send marketing emails beyond responding to your enquiry.
-        </p>
-        <h3>4. International transfers</h3>
-        <p>
-          GitHub processes information in the United States and other countries
-          where it or its service providers operate. Its
-          <a
-            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers"
-            >privacy statement</a
-          >
-          explains its international processing and transfer safeguards. We have
-          not confirmed the processing locations or transfer arrangements of our
-          email service provider. Contact
-          <a href="mailto:me@kuzei.dev">me@kuzei.dev</a> for enquiries about
-          international processing.
-        </p>
-        <h3>5. Retention</h3>
-        <p>
-          We keep enquiry correspondence in our email account and do not
-          maintain separate copies in a CRM, spreadsheet or independent backup.
-          We currently retain enquiry correspondence without a fixed deletion
-          period, unless you request its deletion or applicable law requires
-          earlier deletion. To request deletion, email
-          <a href="mailto:me@kuzei.dev">me@kuzei.dev</a>.
-        </p>
-        <p>
-          GitHub manages the retention of hosting logs under its own
-          <a
-            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#security-and-retention"
-            >retention practices</a
-          >; we do not set that period. Email provider backup and deletion
-          schedules are managed by the provider and have not been independently
-          confirmed. Information needed to meet a legal obligation or establish,
-          exercise or defend legal claims may be retained for that purpose.
-          Records relating to a separate customer contract are handled under the
-          applicable agreement and legal requirements.
-        </p>
-        <h3>6. Your rights</h3>
-        <p>
-          Under Turkey’s Personal Data Protection Law No. 6698, you may ask
-          whether your personal data is processed, request information about its
-          processing and recipients, request correction or deletion where the
-          legal conditions are met, and seek notification of those actions to
-          recipients. You may also object to an adverse result arising solely
-          from automated analysis and seek compensation for damage caused by
-          unlawful processing. Depending on other laws that apply to you, you
-          may also have rights to request access, correction, deletion,
-          restriction or portability of personal information, and to object to
-          certain processing, including processing based on legitimate
-          interests. Where we rely on consent, you may withdraw it at any time
-          without affecting earlier lawful processing.
-        </p>
-        <p>
-          Send requests to the privacy contact above. We may need proportionate
-          information to verify your identity. Rights may be subject to legal
-          exceptions. In Turkey, you may complain to the Personal Data
-          Protection Board through the
-          <a href="https://www.kvkk.gov.tr/"
-            >Personal Data Protection Authority (Kişisel Verileri Koruma
-            Kurumu)</a
-          >, subject to the applicable application procedure. Under Turkish law,
-          apply to the data controller first; if the response is refused or
-          insufficient, or no response is provided within the required period, a
-          complaint may be made within 30 days of learning of the response and,
-          in any event, within 60 days of the original application. Rights to
-          contact another competent authority under applicable law remain
-          unaffected.
-        </p>
-        <h3>7. Security and updates</h3>
-        <p>
-          We take reasonable measures appropriate to the information we handle;
-          no internet transmission or storage system can be guaranteed
-          completely secure. We may update this notice to reflect changes in our
-          practices or legal requirements and will show the effective date
-          above.
-        </p>
-      </section>
-      <section id="cookies" class="legal" aria-labelledby="cookies-title">
-        <h2 id="cookies-title">Cookies &amp; similar technologies</h2>
-        <p class="date">Effective date: 21 October 2026</p>
-        <h3>1. What this page uses</h3>
-        <p>
-          Cookies are small files stored by a website in your browser. Similar
-          technologies include local storage and tracking pixels. This HTML file
-          does not set cookies, use browser storage or load analytics,
-          advertising or tracking scripts. Its navigation works without
-          JavaScript.
-        </p>
-        <p>
-          We do not add cookies or browser storage for this website. GitHub
-          Pages separately logs visitor IP addresses for security, as explained
-          in its
-          <a
-            href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection"
-            >hosting documentation</a
-          >. This server-side logging does not require this HTML page to set a
-          cookie.
-        </p>
-        <h3>2. Choices and future changes</h3>
-        <p>
-          You can manage or delete cookies through your browser settings. If
-          optional storage or tracking technologies are introduced, we will
-          update this notice and provide any choices or prior consent required
-          by applicable law before activating them. This version has no optional
-          tracking controls because it includes no optional tracking technology.
-        </p>
-        <h3>3. External websites</h3>
-        <p>
-          Following a link to GitHub takes you to a separate website that may
-          use its own cookies and similar technologies. Review that website’s
-          privacy and cookie information for details.
+          Questions about setup or EU invoicing? Email
+          <a href="mailto:me@kuzei.dev">me@kuzei.dev</a> directly.
         </p>
       </section>
       <section id="contact" class="legal" aria-labelledby="contact-title">
@@ -864,8 +858,8 @@
     <footer>
       <p>Kuzei — your team. Your workspace. Your infrastructure.</p>
       <nav aria-label="Footer navigation">
-        <a href="#terms">Terms</a><a href="#privacy">Privacy</a
-        ><a href="#cookies">Cookies</a><a href="#contact">Contact</a
+        <a href="terms.html">Terms</a><a href="privacy.html">Privacy</a
+        ><a href="cookies.html">Cookies</a><a href="#contact">Contact</a
         ><a
           href="https://github.com/kuzeidev"
           target="_blank"
