@@ -1,13 +1,11 @@
 # kuzei.dev
 
-Kuzei’s static marketing website, featuring Avturas. Plain HTML and one small, shared CSS file; no build tools, JavaScript, cookies or external fonts.
+Kuzei’s static marketing website. Plain HTML and CSS; no build tools, JavaScript, cookies or external fonts.
 
 ## Pages
 
-- `index.html`: studio introduction and Avturas capabilities, based on the first-release implementation in `../saas`.
-- `privacy.html`: website privacy notice, including hosting logs and external links.
-- `cookies.html`: cookie and browser-storage policy for this static website.
-- `terms.html`: website terms, separate from Avturas subscription terms.
+- `index.html`: Kuzei product page, with pricing, FAQ and contact details. Its styles are inline.
+- `privacy.html`, `cookies.html`, `terms.html`: policy pages, styled by `styles.css`.
 
 ## Preview
 
@@ -16,12 +14,6 @@ From this directory, run `python3 -m http.server 8000`, then open http://localho
 ## Hosting
 
 The existing `CNAME` (`kuzei.dev`) and GitHub repository configuration are preserved. These edits are local; no deployment, push or hosting migration was performed.
-
-## Before publication
-
-The policy pages are explicitly marked as drafts because the repositories do not establish Kuzei’s legal operator, postal address or a verified privacy contact. Confirm and add those details, then remove the draft notices. Verify hosting/provider arrangements, retention, applicable legal grounds and international-transfer details with the operator before treating the notices as final. The Avturas business details in `../saas` have not been assumed to belong to Kuzei.
-
-The product CTA points to the established public Avturas domain, https://avturas.com. No app domain or product prices are guessed. Product account, billing and research-data policies belong to Avturas; these pages do not replace them.
 
 ## Policy references
 
